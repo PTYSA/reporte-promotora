@@ -65,7 +65,7 @@ input,select{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);b
 const $=s=>document.querySelector(s);
 const MODOS={
  ventas:{titulo:"Ventas",sub:"Se carga todos los días",fecha:"Fecha de la venta",info:"Cargá las unidades vendidas en el día.",envio:"Enviar ventas del día",wa:"Ventas del día"},
- existencia:{titulo:"Existencia",sub:"Se carga una vez por semana",fecha:"Fecha del relevamiento",info:"Relevamiento semanal: una vez por semana por punto de venta.",envio:"Enviar existencia semanal",wa:"Existencia semanal"}};
+ existencia:{titulo:"Existencia",sub:"Se carga una vez por semana",fecha:"Fecha del relevamiento",info:"Relevamiento semanal. Poné la cantidad que hay, o tocá No hay.",envio:"Enviar existencia semanal",wa:"Existencia semanal"}};
 const est={ventas:{},existencia:{}};
 let modo="ventas",tab="pilas";
 const hoy=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Asuncion"});
@@ -85,10 +85,10 @@ function panel(){const el=$("#panel");el.innerHTML="";const E=est[modo];
    r.innerHTML=`<div class="nm">${n}</div><input class="qty" type="number" min="0" inputmode="numeric" placeholder="Unid." value="${e.cant}">`;
    r.querySelector(".qty").oninput=ev=>e.cant=ev.target.value}
   else{
-   r.innerHTML=`<div class="nm">${n}</div><div class="opt"><button class="si ${e.hay===true?"on":""}">Hay</button><button class="no ${e.hay===false?"on":""}">No hay</button></div><input class="qty" type="number" min="0" inputmode="numeric" placeholder="Cant." value="${e.cant}" ${e.hay===true?"":"disabled"}>`;
-   const [si,no]=r.querySelectorAll("button"),q=r.querySelector(".qty");
-   si.onclick=()=>{e.hay=true;panel()};no.onclick=()=>{e.hay=false;e.cant="0";panel()};
-   q.oninput=()=>e.cant=q.value}
+   r.innerHTML=`<div class="nm">${n}</div><div class="opt"><button class="no ${e.hay===false?"on":""}">No hay</button></div><input class="qty" type="number" min="0" inputmode="numeric" placeholder="Cant." value="${e.hay===false?"":e.cant}" ${e.hay===false?"disabled":""}>`;
+   const no=r.querySelector("button"),q=r.querySelector(".qty");
+   no.onclick=()=>{if(e.hay===false){e.hay=null;e.cant=""}else{e.hay=false;e.cant="0"}panel()};
+   q.oninput=()=>{e.cant=q.value;e.hay=q.value===""?null:(Number(q.value)>0?true:false);no.classList.toggle("on",e.hay===false)}}
   el.appendChild(r)})}
 function msg(t,c){const m=$("#msg");m.textContent=t;m.className="msg "+c;m.style.display="block"}
 $("#send").onclick=async()=>{
