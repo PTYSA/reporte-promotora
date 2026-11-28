@@ -41,7 +41,8 @@ window.PRODUCTOS = {
   linternas: { titulo: "Linternas Rayovac", items: [
     ["14300004","Linterna Rayovac 2AA LED"],["14300003","Linterna Rayovac 2D LED"],
     ["14301101","Linterna Metálica Rayovac 3AAA LED"],["14301102","Linterna Manos Libres Rayovac 2AAA"],
-    ["14300005","Linterna Manos Libres Rayovac Recargable"],["14302207","Linterna Metálica Rayovac Recargable LED"] ]},
+    ["14300005","Linterna Manos Libres Rayovac Recargable"],["14302207","Linterna Metálica Rayovac Recargable LED"],
+    ["1430206","Linterna Híbrida Rayovac 19 LED 220V + 3AA"],["14302210","Linterna Híbrida Rayovac 1 LED"] ]},
   focos: { titulo: "Focos LED Rayovac", items: [
     ["14201149","Foco LED 4,9 W Blanca"],["14201150","Foco LED 4,9 W Amarilla"],
     ["14201142","Foco LED 6 W Blanca"],["14201151","Foco LED 9 W Blanca"],
