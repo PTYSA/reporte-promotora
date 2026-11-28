@@ -35,10 +35,9 @@ window.PRODUCTOS = {
   litio: { titulo: "Litio y otras", items: [
     ["13004003","Pila Rayovac Litio CR2032 x2"],["13004004","Pila Rayovac Litio CR2025 x2"],
     ["13004005","Pila Rayovac Litio CR2016 x2"],["13004002","Pila Rayovac Litio CR2016 blister"],
-    ["13004006","Pila Rayovac Litio CR2032 tira x5"],["13004007","Pila Rayovac Litio 123A x1"],
+    ["13004007","Pila Rayovac Litio 123A x1"],
     ["1300005","Pila Rayovac Alcalina D x2 (Dx2)"],["1300009","Pila Rayovac Alcalina 9V"],
-    ["13000065","Pila Rayovac Alcalina 9V x2"],["1300018","Pila Rayovac Alcalina 23A x1"],
-    ["13000029","Pila Rayovac Alcalina 23A x2"] ]},
+    ["13000065","Pila Rayovac Alcalina 9V x2"],["1300018","Pila Rayovac Alcalina 23A x1"] ]},
   linternas: { titulo: "Linternas Rayovac", items: [
     ["14300004","Linterna Rayovac 2AA LED"],["14300003","Linterna Rayovac 2D LED"],
     ["14301101","Linterna Metálica Rayovac 3AAA LED"],["14301102","Linterna Manos Libres Rayovac 2AAA"],
