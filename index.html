@@ -31,6 +31,12 @@ input,select{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);b
 .msg{padding:10px;border-radius:8px;margin-top:10px;display:none;font-size:14px}
 .ok{background:#e3f6e9;color:#146c33}.er{background:#fde6e8;color:#9b1020}
 .sub{font-size:12px;color:#5b6577}
+.ov{position:fixed;inset:0;background:rgba(10,42,106,.88);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+.ov .bx{background:#fff;border-radius:14px;padding:26px 20px;max-width:340px;width:100%;text-align:center;border-top:6px solid var(--rj)}
+.ov .ck{font-size:54px;line-height:1;color:#1a9b3c}
+.ov h2{margin:8px 0 6px;color:var(--az);font-size:20px}
+.ov p{margin:4px 0;font-size:14px;color:#333}
+.ov button{margin-top:16px;width:100%;padding:13px;border:0;border-radius:10px;background:var(--rj);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
 </style></head><body>
 <header><img src="logo.png" alt="Rayovac"><h1>Reporte promotora</h1></header>
 <main>
@@ -51,6 +57,7 @@ input,select{width:100%;padding:11px;font-size:16px;border:1px solid var(--bd);b
 <div class="card"><label for="com">Comentarios (actividades de la competencia, precios, exhibiciones, otros)</label>
 <textarea id="com" rows="5" placeholder="Ej: Duracell tiene promo 2x1 en góndola, Energizer con exhibidor en caja..."></textarea></div>
 <button class="send" id="send">Enviar</button>
+<div class="ov" id="ov"><div class="bx"><div class="ck">✓</div><h2 id="ovt"></h2><p id="ovp"></p><button id="ovb">Aceptar</button></div></div>
 <div class="msg" id="msg"></div>
 </main>
 <script src="data.js"></script><script src="config.js"></script>
@@ -106,9 +113,13 @@ $("#send").onclick=async()=>{
   return msg("Se abrió WhatsApp con el reporte. Tocá enviar.","ok")}
  $("#send").disabled=true;
  try{await fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(rows)});
-  msg("¡Enviado! Gracias.","ok");reset()}
+  msg("¡Enviado! Gracias.","ok");
+  $("#ovt").textContent=(modo==="ventas"?"¡Ventas enviadas!":"¡Existencia enviada!");
+  $("#ovp").innerHTML="<b>"+p[1]+"</b><br>"+fecha+" · "+prom;
+  $("#ov").style.display="flex";reset()}
  catch(e){msg("No se pudo enviar. Revisá la conexión e intentá de nuevo.","er")}
  $("#send").disabled=false};
+$("#ovb").onclick=()=>{$("#ov").style.display="none";$("#msg").style.display="none";window.scrollTo(0,0)};
 $("#fec").value=hoy();
 modes();cab();tabs();panel();
 </script></body></html>
